@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "eSCvRCX23hA=",
+  "success": true,
+  "projectFilePath": "C:\\proyectopu\\backend\\biblioteca\\biblioteca.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Lucia\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.1\\microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512",
+    "C:\\Users\\Lucia\\.nuget\\packages\\microsoft.openapi\\3.11.0\\microsoft.openapi.3.11.0.nupkg.sha512",
+    "C:\\Users\\Lucia\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.24.2-preview.1\\microsoft.visualstudio.azure.containers.tools.targets.1.24.2-preview.1.nupkg.sha512",
+    "C:\\Users\\Lucia\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\11.0.1\\swashbuckle.aspnetcore.swaggerui.11.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}
