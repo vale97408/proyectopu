@@ -1,0 +1,11 @@
+@biblioteca_HostAddress = http://localhost:5083
+
+GET {{biblioteca_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{biblioteca_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

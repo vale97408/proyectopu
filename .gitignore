@@ -1,0 +1,144 @@
+# ==================================
+# SECRETOS Y CREDENCIALES
+# ==================================
+
+# Variables de entorno (se versiona solo el ejemplo)
+.env
+.env.*
+!.env.example
+
+# Secretos de .NET y configuraciones locales
+secrets.json
+*.secret
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Certificados y claves
+*.pfx
+*.p12
+*.key
+*.pem
+*.crt
+*.cer
+
+# ==================================
+# DOCKER
+# ==================================
+
+docker-compose.override.yml
+
+# ==================================
+# ANGULAR / NODE.JS
+# ==================================
+
+node_modules/
+.angular/
+dist/
+out-tsc/
+coverage/
+.nyc_output/
+.sass-cache/
+tmp/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# ==================================
+# .NET / C#
+# ==================================
+
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.cache
+*.nupkg
+TestResults/
+publish/
+
+# ==================================
+# POSTGRESQL
+# ==================================
+
+# Volúmenes de datos si los montan como carpeta local
+pgdata/
+postgres-data/
+postgres_data/
+db-data/
+
+# Dumps y backups (pueden contener datos reales)
+*.dump
+*.backup
+*.bak
+*.sql.gz
+
+# Archivos de conexión con contraseña
+.pgpass
+pg_service.conf
+
+# ==================================
+# BASES DE DATOS LOCALES
+# ==================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+# ==================================
+# IDEs Y EDITORES (no se sube nada)
+# ==================================
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vsidx
+*.DotSettings.user
+_ReSharper*/
+
+# Visual Studio Code
+.vscode/
+
+# JetBrains (Rider, WebStorm, IntelliJ)
+.idea/
+*.iml
+
+# Eclipse / NetBeans
+.classpath
+.project
+.settings/
+nbproject/
+
+# Sublime Text / Vim / Emacs
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# Visual Studio para Mac
+.vsmac/
+
+# ==================================
+# SISTEMA OPERATIVO
+# ==================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
