@@ -9,4 +9,5 @@ public class AppDbContext : DbContext
     }
 
     public DbSet<Libro> Libros => Set<Libro>();
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
 }
