@@ -1,6 +1,7 @@
 **/.classpath
 **/.dockerignore
 **/.env
+**/.env.*
 **/.git
 **/.gitignore
 **/.project
@@ -8,6 +9,7 @@
 **/.toolstarget
 **/.vs
 **/.vscode
+**/.idea
 **/*.*proj.user
 **/*.dbmdl
 **/*.jfm
@@ -21,6 +23,15 @@
 **/obj
 **/secrets.dev.yaml
 **/values.dev.yaml
+**/secrets.json
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/*.sqlite
+**/*.db
 LICENSE
 README.md
 !**/.gitignore
