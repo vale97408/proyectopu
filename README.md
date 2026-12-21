@@ -29,7 +29,7 @@
 5. Levantá la API, y por ejemplo agrega un nuevo usuario con swagger, luego fijate si se carga el registro dentro de la tabla que tenemos en NEON.
 
 
-# Para crear tablas en la base de datos de neon desde nuestro proyecto 
+# Para crear tablas en la base de datos de neon, pero desde nuestro proyecto 
 
 Cada vez que agregues una clase nueva en la carpeta `Model/`, seguí estos pasos en orden:
 
@@ -55,3 +55,6 @@ Cada vez que agregues una clase nueva en la carpeta `Model/`, seguí estos pasos
    dotnet ef database update
    ```
    Con esto habremos logrado crear una nueva tabla (en este caso Usuarios) en la base de datos de NEON - corroborar entrando en la nube (grupo 11):
+
+   
+# inverso, creamos tablas desde neon y creamos lo necesario en nuestro proyecto para el mapeo (creacion de la clase correspondiente y más...)
