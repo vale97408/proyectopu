@@ -1,6 +1,6 @@
 # LEEME GUACHO
 
-# Para poder conectar mi PC con la base de datos de Neon (evitamos usar appseting.json)
+# Para poder conectar mi proyecto local con la base de datos de Neon (evitamos usar appseting.json)
 
 1. Abrí la consola en la carpeta `backend\biblioteca` y ejecutá:
    ```powershell
@@ -29,7 +29,7 @@
 5. Levantá la API, y por ejemplo agrega un nuevo usuario con swagger, luego fijate si se carga el registro dentro de la tabla que tenemos en NEON.
 
 
-
+# Para crear tablas en la base de datos de neon desde nuestro proyecto 
 
 Cada vez que agregues una clase nueva en la carpeta `Model/`, seguí estos pasos en orden:
 
