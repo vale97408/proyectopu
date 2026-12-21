@@ -96,5 +96,6 @@ ahora abrí la clase `AppDbContextTemp.cs que está dentro de TemporalScaffold\C
 
 Una vez que moviste e integraste todo, borrá los archivos `.cs` generados dentro de `TemporalScaffold\Model` y `TemporalScaffold\Context`, **dejando los `.txt`** para que Git conserve la estructura de carpetas.
 
-### 6. Te queda probar tratando de cargar algun registro desde el proyecto local hacia la base en Neon, pero seguramente la nueva tabla no tiene controller asi que debes hacerle una para probar xd
+### 6. Probar
+Te queda probar tratando de cargar algun registro desde el proyecto local hacia la base en Neon, pero seguramente la nueva tabla no tiene controller asi que debes hacerle una para probar xd
 
