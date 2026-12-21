@@ -61,7 +61,7 @@ Cuando tengamos una clase que fue creada manualmente por nosotros en la carpeta 
 
 ### 1. Asegurar que existen las carpetas temporales
 
-Verificá que exista `TemporalScaffold` y dentro `TemporalScaffold\Model` y `TemporalScaffold\Context` (si clonaste el repo, deberían estar por los archivos `.txt`). Yo le puse a proposito los .txt porque sino git no pushea carpetas vacias.
+Verificá que exista `TemporalScaffold` y dentro `TemporalScaffold\Model` y `TemporalScaffold\Context` (si clonaste el repo, deberían estar c/u con un archivo `.txt`). Esos archivos los puse a proposito, ya que estas carpetas al final de este proceso deberian quedar vacias, y como a git hub no podemos pushear carpetas vacias, entonces hago eso basicamente para que les queden las carpetas en el repo y no las tengan que crear. 
 
 ### 2. Ejecutar el scaffold hacia `TemporalScaffold`
 
@@ -70,18 +70,21 @@ Corré `dotnet ef dbcontext scaffold` apuntando a `Name=ConnectionStrings:Defaul
 ```powershell
 dotnet ef dbcontext scaffold "Name=ConnectionStrings:DefaultConnection"  Npgsql.EntityFrameworkCore.PostgreSQL --table Tabla3 --output-dir TemporalScaffold/Model --context-dir TemporalScaffold/Context --context BorradorContext --no-onconfiguring 
 ```
+--table Tabla3 (es el nombre de la tabla que tenemos en neon y para la cual no hay nada en nuestro proyecto local, ni clase ni nada)
+--output-dir TemporalScaffold/Model (le idicamos que acá, en esa direccion se debe crear la clase Tabla.cs con atributos y todo)
+--context-dir TemporalScaffold/Context (le indicamos que acá, en esa direccion se debe crear la clase de contexto)
+--context BorradorContext (le indicamos que asi es como se va a llamar la clase de contexto dentro de TemporalScaffold/Context, en este caso BorradorContext.cs)
 
 ### 3. Mover los modelos nuevos a `Model\`
 
-Revisá los archivos generados en `TemporalScaffold\Model\`:
+Realizado 2, revisá los archivos generados en `TemporalScaffold\Model\`:
 * Mové (o copiá) únicamente los modelos de las tablas nuevas o modificadas hacia `Model\`.
-* Ajustá el `namespace` arriba del archivo si quedó como `biblioteca.TemporalScaffold.Model` para que coincida con `biblioteca.Model` (y el `namespace` de tus modelos existentes).
-
+* Ajustá el `namespace` si es necesario.
 ---
 
 ### 4. Integrar el mapeo en `Data\AppDbContext.cs`
 
-Abrí `TemporalScaffold\Context\AppDbContextTemp.cs` y copiá hacia tu `Data\AppDbContext.cs` real:
+ahora abrí la clase `AppDbContextTemp.cs que está dentro de TemporalScaffold\Context\` y copiá en la clase `AppDbContext.cs que está en Data`:
 1. Los nuevos `public virtual DbSet<...> ... { get; set; }` de las tablas nuevas.
 2. Los bloques `modelBuilder.Entity<...>(entity => { ... });` dentro de `OnModelCreating`.
 
@@ -91,5 +94,7 @@ Abrí `TemporalScaffold\Context\AppDbContextTemp.cs` y copiá hacia tu `Data\App
 
 ### 5. Limpiar la carpeta temporal (TemporalScaffold)
 
-Una vez que moviste e integraste todo, borrá los archivos `.cs` generados dentro de `TemporalScaffold\Model` y `TemporalScaffold\Context`, **dejando los `.txt`** para que Git conserve la estructura de carpetas:
+Una vez que moviste e integraste todo, borrá los archivos `.cs` generados dentro de `TemporalScaffold\Model` y `TemporalScaffold\Context`, **dejando los `.txt`** para que Git conserve la estructura de carpetas.
+
+### 6. Te queda probar tratando de cargar algun registro desde el proyecto local hacia la base en Neon, pero seguramente la nueva tabla no tiene controller asi que debes hacerle una para probar xd
 
