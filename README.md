@@ -87,7 +87,7 @@ Realizado 2, revisá los archivos generados en `TemporalScaffold\Model\`:
 
 ### 4. Integrar el mapeo en `Data\AppDbContext.cs`
 
-ahora abrí la clase `BorradorContext.cs que está dentro de TemporalScaffold\Context\` y copiá en la clase `AppDbContext.cs que está en Data`:
+ahora abrí la clase `BorradorContext.cs que está dentro de TemporalScaffold\Context\` y copiá en la clase `AppDbContext.cs que está en Data` lo siguiente :
 1. Los nuevos `public virtual DbSet<...> ... { get; set; }` de las tablas nuevas.
 2. Los bloques `modelBuilder.Entity<...>(entity => { ... });` dentro de `OnModelCreating`.
 
