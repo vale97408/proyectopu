@@ -31,10 +31,10 @@
 
 # Para crear tablas en la base de datos de neon, pero desde nuestro proyecto 
 
-Cada vez que agregues una clase nueva en la carpeta `Model/`, seguí estos pasos en orden:
+Cuando tengamos una clase que fue creada manualmente por nosotros en la carpeta `Model/`, seguí estos pasos en orden para que puedas crear su tabla correspondiente en neon: (supongamos que agregamos la clase Usuario.cs)...
 
 1. **Agregar el mapeo en `Data/AppDbContext.cs`:**
-   Dentro de la clase `AppDbContext`, agregá la propiedad `DbSet<T>` correspondiente al nueva clase en model (por ejemplo, si la clase se llama `Usuario`):
+   Dentro de la clase `AppDbContext.cs`, agregá la propiedad `DbSet<T>` correspondiente para la nueva clase, en nuestro ejemplo debe quedar asi:
    ```csharp
    public DbSet<Usuario> Usuarios => Set<Usuario>();
    ```
@@ -44,7 +44,7 @@ Cada vez que agregues una clase nueva en la carpeta `Model/`, seguí estos pasos
    ```powershell
    dotnet ef migrations add NombreDeLaMigracion
    ```
-   *(IMPORTANTE: Usá un nombre nuevo cada vez en este comando, por ejemplo si ya usamos `AddLibro = NombreDeLaMigracion (para la clase libro)`, no podemos volver a repetir ese nombre en el comando, poner por ejemplo `AddUsuarios`).*
+   *(nota: Usá un nombre nuevo cada vez en este comando, por ejemplo si ya usamos `MigracionLibros (para la clase libro)`, no podemos volver a repetir ese nombre en el comando en proximas agregaciones, poner por ejemplo `MigracionUsuarios`).*
 
 3. **Verificar la carpeta `Migrations/`:**
    Luego de ejecutar el comando anteriror, chequeá que dentro de la carpeta `Migrations/` se haya creado el archivo (una clase C#) con la fecha y el nombre que le diste en el comando en el paso 2.
