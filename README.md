@@ -57,4 +57,4 @@ Cada vez que agregues una clase nueva en la carpeta `Model/`, seguí estos pasos
    Con esto habremos logrado crear una nueva tabla (en este caso Usuarios) en la base de datos de NEON - corroborar entrando en la nube (grupo 11):
 
    
-# inverso, creamos tablas desde neon y hacemos lo necesario para que se mapee la clase y todo lo necesario en nuestro proyecto
+# Lo inverso, creamos tablas desde neon y hacemos lo necesario para que se mapee la clase y todo lo necesario en nuestro proyecto
