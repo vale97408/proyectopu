@@ -58,3 +58,38 @@ Cuando tengamos una clase que fue creada manualmente por nosotros en la carpeta 
 
    
 # Lo inverso, creamos tablas desde neon y hacemos lo necesario para que se mapee la clase y todo lo necesario en nuestro proyecto
+
+## 1. Asegurar que existen las carpetas temporales
+
+Verificá que exista `TemporalScaffold` y dentro `TemporalScaffold\Model` y `TemporalScaffold\Context` (si clonaste el repo, deberían estar por los archivos `.txt`). Yo le puse a proposito los .txt porque sino git no pushea carpetas vacias.
+
+## 2. Ejecutar el scaffold hacia `TemporalScaffold`
+
+Corré `dotnet ef dbcontext scaffold` apuntando a `Name=ConnectionStrings:DefaultConnection` y mandando los archivos a la carpeta temporal para no pisar tu `AppDbContext` ni tus modelos actuales:
+
+```powershell
+dotnet ef dbcontext scaffold "Name=ConnectionStrings:DefaultConnection"  Npgsql.EntityFrameworkCore.PostgreSQL --table Tabla3 --output-dir TemporalScaffold/Model --context-dir TemporalScaffold/Context --context BorradorContext --no-onconfiguring 
+```
+
+## 3. Mover los modelos nuevos a `Model\`
+
+Revisá los archivos generados en `TemporalScaffold\Model\`:
+* Mové (o copiá) únicamente los modelos de las tablas nuevas o modificadas hacia `Model\`.
+* Ajustá el `namespace` arriba del archivo si quedó como `biblioteca.TemporalScaffold.Model` para que coincida con `biblioteca.Model` (y el `namespace` de tus modelos existentes).
+
+---
+
+## 4. Integrar el mapeo en `Data\AppDbContext.cs`
+
+Abrí `TemporalScaffold\Context\AppDbContextTemp.cs` y copiá hacia tu `Data\AppDbContext.cs` real:
+1. Los nuevos `public virtual DbSet<...> ... { get; set; }` de las tablas nuevas.
+2. Los bloques `modelBuilder.Entity<...>(entity => { ... });` dentro de `OnModelCreating`.
+
+**Importante:** No copies el bloque `OnConfiguring` (porque tu `Program.cs` ya inyecta la conexión leyendo `user-secrets`).
+
+---
+
+## 5. Limpiar la carpeta temporal (TemporalScaffold)
+
+Una vez que moviste e integraste todo, borrá los archivos `.cs` generados dentro de `TemporalScaffold\Model` y `TemporalScaffold\Context`, **dejando los `.txt`** para que Git conserve la estructura de carpetas:
+
