@@ -65,15 +65,18 @@ Verificá que exista `TemporalScaffold` y dentro `TemporalScaffold\Model` y `Tem
 
 ### 2. Ejecutar el scaffold hacia `TemporalScaffold`
 
-Corré `dotnet ef dbcontext scaffold` apuntando a `Name=ConnectionStrings:DefaultConnection` y mandando los archivos a la carpeta temporal para no pisar tu `AppDbContext` ni tus modelos actuales:
+Corré `dotnet ef dbcontext scaffold` apuntando a `Name=ConnectionStrings:DefaultConnection` y mandando los archivos a la carpeta temporal para no pisar tu `AppDbContext` ni tus modelos actuales, para ello en la consola (ajusta los parametros):
 
 ```powershell
 dotnet ef dbcontext scaffold "Name=ConnectionStrings:DefaultConnection"  Npgsql.EntityFrameworkCore.PostgreSQL --table Tabla3 --output-dir TemporalScaffold/Model --context-dir TemporalScaffold/Context --context BorradorContext --no-onconfiguring 
 ```
---table Tabla3 (es el nombre de la tabla que tenemos en neon y para la cual no hay nada en nuestro proyecto local, ni clase ni nada)
---output-dir TemporalScaffold/Model (le idicamos que acá, en esa direccion se debe crear la clase Tabla.cs con atributos y todo)
---context-dir TemporalScaffold/Context (le indicamos que acá, en esa direccion se debe crear la clase de contexto)
---context BorradorContext (le indicamos que asi es como se va a llamar la clase de contexto dentro de TemporalScaffold/Context, en este caso BorradorContext.cs)
+--table Tabla3 (es el nombre de la tabla que tenemos en neon y para la cual no hay nada en nuestro proyecto local, ni clase ni nada).
+
+--output-dir TemporalScaffold/Model (le idicamos que acá, en esa direccion se debe crear la clase Tabla.cs con atributos y todo).
+
+--context-dir TemporalScaffold/Context (le indicamos que acá, en esa direccion se debe crear la clase de contexto).
+
+--context BorradorContext (le indicamos que asi es como se va a llamar la clase de contexto dentro de TemporalScaffold/Context, en este caso BorradorContext.cs).
 
 ### 3. Mover los modelos nuevos a `Model\`
 
